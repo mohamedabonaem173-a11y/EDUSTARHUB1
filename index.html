@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduStar Hub - Student & Parent Portals</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Remixicon for icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <style>
+        /* Custom Font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0F19; /* The deep navy/indigo background */
+        }
+        
+        /* Custom gradient text for the main headline */
+        .text-gradient {
+            background: linear-gradient(90deg, #FFFFFF 0%, #34D399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Custom gradient for the "Start Your Journey" button */
+        .btn-gradient {
+            background: linear-gradient(90deg, #8B5CF6 0%, #6366F1 100%);
+        }
+
+        /* Custom scrollbar for dashboard sidebars */
+        .sidebar-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #9CA3AF; /* gray-400 */
+            border-radius: 3px;
+        }
+        .sidebar-scrollbar::-webkit-scrollbar-track {
+            background-color: transparent;
+        }
+
+        /* Custom scrollbar for subject modal */
+        .subject-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .subject-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #9ca3af; /* gray-400 */
+            border-radius: 4px;
+        }
+        .subject-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #6366f1; /* indigo-500 */
+        }
+
+        /* Custom radial gradient for dashboard charts */
+        .progress-circle {
+            transform: rotate(-90deg);
+        }
+        .progress-circle-bar {
+            stroke-dasharray: 251.2; /* 2 * pi * 40 */
+            transition: stroke-dashoffset 1s ease-out;
+        }
+
+        /* Click pulse animation */
+        @keyframes pulse-click {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+            }
+            70% {
+                transform: scale(1.02);
+                box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+            }
+        }
+        .pulse-on-click {
+            animation: pulse-click 0.5s ease-out;
+        }
+
+    </style>
+</head>
+<body class="font-inter antialiased">
+
+    <!-- 
+    ========================================================
+    HOMEPAGE SECTION
+    This is the main landing page, visible on load.
+    ========================================================
+    -->
+    <main id="homepage" class="text-white">
+        <div class="relative min-h-screen w-full overflow-hidden">
+            <!-- Background Glow Effect -->
+            <div class="absolute top-0 left-0 w-96 h-96 bg-indigo-600 rounded-full opacity-20 blur-[150px] -translate-x-1/4"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500 rounded-full opacity-20 blur-[150px] translate-x-1/4"></div>
+
+            <div class="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
+                <!-- Header / Navigation -->
+                <header class="py-6 flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <svg class="h-8 w-8 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.99998L20.6603 6.63268L12 11.2654L3.33975 6.63268L12 1.99998Z"></path><path d="M3 8.3673L12 13L21 8.3673L12 17.6327L3 8.3673Z"></path><path d="M3 14.3673L12 19L21 14.3673L12 23.6327L3 14.3673Z"></path></svg>
+                        <span class="font-bold text-xl text-white">EDUSTARHUB</span>
+                    </div>
+                </header>
+
+                <!-- Hero Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center py-12 md:py-24">
+                    <!-- Left Column: Headline and CTA -->
+                    <div class="flex flex-col items-start text-left">
+                        <h1 class="text-4xl md:text-6xl font-extrabold !leading-tight">
+                            Conquer Your GCSE
+                            <span class="text-gradient">with confidence, clarity, and consistency</span>
+                        </h1>
+                        <p class="mt-6 text-lg text-gray-300 max-w-lg">
+                            Unlock high-impact revision sprints, adaptive practice, and expert mentor guidance built for UK students aiming for top GCSE grades. Learn smarter, stay motivated, and reach peak exam shape on your terms.
+                        </p>
+                        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                            <button id="startJourneyBtn" class="js-clickable-action btn-gradient text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-indigo-500/50 transition duration-300 transform hover:-translate-y-0.5">
+                                START YOUR JOURNEY
+                            </button>
+                            <button id="explorePlansBtn" class="js-clickable-action bg-gray-800/50 border border-gray-700 text-gray-200 font-semibold py-3 px-8 rounded-xl hover:bg-gray-800 transition duration-300">
+                                EXPLORE STUDY PLANS
+                            </button>
+                        </div>
+                        <p class="mt-8 text-sm text-gray-500 uppercase tracking-widest">
+                            Tailored Revision Experiences • Daily Progress Feedback • Trusted by GCSE Achievers
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Feature Card -->
+                    <div class="w-full max-w-md mx-auto">
+                        <div class="bg-gray-800/40 backdrop-blur-md border border-gray-700 rounded-2xl shadow-2xl p-6 relative">
+                            <!-- Floating Tag -->
+                            <div class="absolute -top-12 -right-4 bg-gray-900 border border-gray-700 p-4 rounded-lg shadow-xl">
+                                <p class="text-xs text-gray-400">MENTOR NOTE</p>
+                                <p class="text-white mt-1 font-medium">Target grade boost analysis!</p>
+                            </div>
+                            
+                            <!-- Card Header -->
+                            <div class="flex justify-between items-center text-xs uppercase text-gray-400 font-semibold tracking-wider">
+                                <span>Smart Planner</span>
+                                <span>Week 4 • Sprint 2</span>
+                            </div>
+                            
+                            <!-- Main Title -->
+                            <h2 class="text-2xl font-bold text-white mt-4">GCSE Success Blueprint</h2>
+                            <p class="text-sm text-gray-300 mt-2">
+                                Stay accountable with structured milestones, confidence boosts, and adaptive tasks that meet you where you are.
+                            </p>
+                            
+                            <!-- Feature List -->
+                            <ul class="space-y-4 mt-6">
+                                <li class="flex items-start space-x-3">
+                                    <i class="ri-checkbox-circle-fill text-emerald-400 text-xl"></i>
+                                    <div>
+                                        <h3 class="font-semibold text-white">Daily 25-minute power sessions</h3>
+                                        <p class="text-sm text-gray-400">Smartly sequenced topics with timed practice and instant explanations.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="ri-checkbox-circle-fill text-emerald-400 text-xl"></i>
+                                    <div>
+                                        <h3 class="font-semibold text-white">Personal mentor feedback loop</h3>
+                                        <p class="text-sm text-gray-400">Upload responses, receive annotated tips within 12 hours.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start space-x-3">
+                                    <i class="ri-checkbox-circle-fill text-emerald-400 text-xl"></i>
+                                    <div>
+                                        <h3 class="font-semibold text-white">Performance radar dashboard</h3>
+                                        <p class="text-sm text-gray-400">See strengths, risks, and next best steps at a glance.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            
+                            <!-- Divider -->
+                            <div class="border-t border-gray-700 my-6"></div>
+                            
+                            <!-- Live Booster -->
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-xs text-indigo-400 uppercase font-semibold">Next Live Booster</p>
+                                    <p class="text-white font-medium">Friday · 6:00 PM BST</p>
+                                </div>
+                                <button id="reserveSeatBtn" class="js-clickable-action bg-white text-gray-900 font-semibold py-2 px-4 rounded-lg text-sm hover:bg-gray-200 transition duration-300">
+                                    Reserve Seat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Section -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-16 text-center">
+                    <div class="bg-gray-800/40 backdrop-blur-md border border-gray-700 p-8 rounded-2xl">
+                        <p class="text-sm text-gray-400 uppercase tracking-wider">Average Grade Uplift</p>
+                        <p class="text-5xl font-extrabold text-white mt-2">+1.8 levels</p>
+                    </div>
+                    <div class="bg-gray-800/40 backdrop-blur-md border border-gray-700 p-8 rounded-2xl">
+                        <p class="text-sm text-gray-400 uppercase tracking-wider">Weekly Live Tutorials</p>
+                        <p class="text-5xl font-extrabold text-white mt-2">25+</p>
+                    </div>
+                    <div class="bg-gray-800/40 backdrop-blur-md border border-gray-700 p-8 rounded-2xl">
+                        <p class="text-sm text-gray-400 uppercase tracking-wider">Student Satisfaction</p>
+                        <p class="text-5xl font-extrabold text-white mt-2">97%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 
+    ========================================================
+    LOGIN MODAL
+    This section is hidden by default.
+    ========================================================
+    -->
+    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md relative transform transition-all duration-300 scale-95 opacity-0" id="loginModalCard">
+            <!-- Close Button -->
+            <button id="closeLoginBtn" class="js-clickable-action absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition duration-150">
+                <i class="ri-close-line text-2xl"></i>
+            </button>
+            
+            <!-- Header -->
+            <div class="p-8 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <i class="ri-book-open-line text-3xl text-indigo-600"></i>
+                    <h2 class="text-2xl font-bold text-gray-900">Student Login</h2>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="p-2 bg-gray-100 grid grid-cols-2 gap-2 mx-8 mt-6 rounded-lg">
+                <button id="studentTab" class="py-2 px-4 rounded-md font-semibold text-sm transition duration-200 bg-indigo-600 text-white shadow">
+                    Student
+                </button>
+                <button id="parentTab" class="py-2 px-4 rounded-md font-semibold text-sm transition duration-200 text-gray-600 hover:bg-gray-200">
+                    Parent
+                </button>
+            </div>
+            
+            <!-- Form Area -->
+            <div class="p-8">
+                <!-- Login Feedback Message -->
+                <div id="loginFeedback" class="p-3 rounded-lg text-sm font-medium mb-4 hidden">
+                    <!-- JS will populate this -->
+                </div>
+
+                <!-- Username -->
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <div class="relative">
+                        <i class="ri-user-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="usernameInput" name="username" placeholder="Enter your username" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <div class="relative">
+                        <i class="ri-lock-2-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="passwordInput" name="password" placeholder="··········" class="w-full pl-10 pr-12 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                        <button id="togglePassword" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-medium text-indigo-600 hover:text-indigo-800">
+                            Show
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sign In Button -->
+                <button id="signInBtn" class="w-full btn-gradient text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-indigo-500/50 transition duration-300 transform hover:-translate-y-0.5">
+                    Sign In as Student
+                </button>
+                
+                <p class="text-center text-sm text-gray-500 mt-6">
+                    Having trouble logging in? <a href="#" class="font-medium text-indigo-600 hover:underline">Contact support</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 
+    ========================================================
+    STUDENT SUBJECT SELECTOR MODAL
+    This section is hidden by default.
+    ========================================================
+    -->
+    <div id="subjectModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm p-4 hidden">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-2xl transform transition-all duration-300" id="subjectModalCard">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-2">Customize Your Dashboard</h2>
+            <p class="text-gray-600 mb-6">Please select the subjects you're studying. This will personalize your dashboard with relevant content.</p>
+            
+            <div id="subjectGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6 max-h-80 overflow-y-auto pr-2 subject-scrollbar">
+                <!-- JS will populate this grid -->
+            </div>
+            
+            <div class="flex justify-between items-center">
+                <p class="text-sm text-gray-500">
+                    <span id="subjectCount" class="font-bold text-indigo-600">0</span> subjects selected
+                </p>
+                <button id="saveSubjectsBtn" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-xl shadow-lg transition duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Save & Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 
+    ========================================================
+    STUDENT DASHBOARD
+    This section is hidden by default.
+    ========================================================
+    -->
+    <div id="studentDashboard" class="min-h-screen bg-gray-100 hidden">
+        <div class="flex">
+            <!-- Sidebar -->
+            <nav class="w-64 bg-white h-screen sticky top-0 border-r border-gray-200 flex flex-col p-4">
+                <div class="flex items-center space-x-2 px-2 py-4">
+                    <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.99998L20.6603 6.63268L12 11.2654L3.33975 6.63268L12 1.99998Z"></path><path d="M3 8.3673L12 13L21 8.3673L12 17.6327L3 8.3673Z"></path><path d="M3 14.3673L12 19L21 14.3673L12 23.6327L3 14.3673Z"></path></svg>
+                    <span class="font-bold text-xl text-gray-900">EDUSTAR HUB</span>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="flex-grow mt-8 space-y-2 sidebar-scrollbar overflow-y-auto">
+                    <p class="text-xs text-gray-500 uppercase font-semibold tracking-wider px-3 mb-2">Overview</p>
+                    <a href="#" id="nav-student-dashboard" data-page="page-student-dashboard" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-white bg-indigo-600 shadow-md">
+                        <i class="ri-dashboard-fill text-lg"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" id="nav-student-subjects" data-page="page-student-subjects" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-book-2-fill text-lg"></i>
+                        <span>My Subjects</span>
+                    </a>
+                    <a href="#" id="nav-student-schedule" data-page="page-student-schedule" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-calendar-2-fill text-lg"></i>
+                        <span>Schedule</span>
+                    </a>
+                    <a href="#" id="nav-student-office" data-page="page-student-office" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-time-fill text-lg"></i>
+                        <span>Office Hours</span>
+                    </a>
+                    <a href="#" id="nav-student-inbox" data-page="page-student-inbox" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-inbox-fill text-lg"></i>
+                        <span>Inbox</span>
+                    </a>
+                    <a href="#" id="nav-student-group" data-page="page-student-group" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-group-fill text-lg"></i>
+                        <span>Study Group</span>
+                    </a>
+                    <a href="#" id="nav-student-resources" data-page="page-student-resources" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-archive-fill text-lg"></i>
+                        <span>Resources</span>
+                    </a>
+                </div>
+
+                <!-- Footer / Logout -->
+                <div class="pt-4 border-t border-gray-200">
+                    <a href="#" id="nav-student-settings" data-page="page-student-settings" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-settings-3-fill text-lg"></i>
+                        <span>Setting</span>
+                    </a>
+                    <a href="#" id="studentLogoutBtn" class="nav-link js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-red-500 hover:bg-red-50">
+                        <i class="ri-logout-box-r-fill text-lg"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- Main Content Area -->
+            <main class="flex-1 p-8 overflow-y-auto" style="height: 100vh;">
+                <!-- Header -->
+                <header class="flex justify-between items-center mb-8">
+                    <!-- Search Bar -->
+                    <div class="relative w-full max-w-lg">
+                        <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" placeholder="Search your courses, tasks, etc..." class="w-full bg-white border border-gray-200 rounded-full py-3 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-6">
+                        <button class="js-clickable-action text-gray-500 hover:text-gray-900">
+                            <i class="ri-notification-3-fill text-2xl"></i>
+                        </button>
+                        <button class="js-clickable-action text-gray-500 hover:text-gray-900">
+                            <i class="ri-moon-fill text-2xl"></i>
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <img src="https://placehold.co/40x40/E2E8F0/4A5568?text=J" alt="Jason Ranti" class="w-10 h-10 rounded-full border-2 border-white shadow">
+                            <div>
+                                <p class="font-semibold text-gray-900">Jason Ranti</p>
+                                <p class="text-xs text-gray-500">Student ID: #S-TEST1</p>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                
+                <!-- 
+                ========================================================
+                STUDENT DASHBOARD PAGE CONTENT
+                This is the container for all switchable pages
+                ========================================================
+                -->
+                
+                <!-- Page 1: Dashboard (Default) -->
+                <div id="page-student-dashboard" class="student-page">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-8 rounded-2xl shadow-xl flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold">Sharpen Your Skills</h2>
+                            <p class="mt-1">with Professional Online Courses</p>
+                        </div>
+                        <button class="js-clickable-action bg-white text-indigo-600 font-semibold py-3 px-6 rounded-xl shadow-lg transition duration-300 transform hover:scale-105">
+                            Join Now <i class="ri-arrow-right-s-line ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Main Content Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Left/Main Column -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- My Subjects Section -->
+                            <div id="studentSubjectsContainer" class="bg-white p-6 rounded-2xl shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-xl font-bold text-gray-900">My Subjects</h3>
+                                    <a href="#" id="editSubjectsBtn" class="js-clickable-action text-sm font-medium text-indigo-600 hover:underline">Edit Subjects</a>
+                                </div>
+                                <div id="studentSubjectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <!-- JS will populate this -->
+                                    <p id="noSubjectsMessage" class="text-gray-500 p-4 bg-gray-50 rounded-lg col-span-3 text-center">
+                                        No subjects selected. Click 'Edit Subjects' to customize your dashboard.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Continue Watching Section (Mockup) -->
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-xl font-bold text-gray-900">Continue Watching</h3>
+                                    <div class="flex space-x-2">
+                                        <button class="js-clickable-action w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600"><i class="ri-arrow-left-s-line"></i></button>
+                                        <button class="js-clickable-action w-8 h-8 rounded-full bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center text-white"><i class="ri-arrow-right-s-line"></i></button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <!-- Card 1 -->
+                                    <div class="js-clickable-action rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+                                        <img src="https://placehold.co/600x400/FBBF24/4A5568?text=Course+Vid" alt="Front End Course" class="w-full h-32 object-cover">
+                                        <div class="p-4">
+                                            <span class="text-xs font-semibold text-yellow-600 bg-yellow-100 px-2 py-1 rounded-full">FRONT END</span>
+                                            <h4 class="mt-2 font-semibold text-gray-800">Professional Front-End Developer</h4>
+                                        </div>
+                                    </div>
+                                    <!-- Card 2 -->
+                                    <div class="js-clickable-action rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+                                        <img src="https://placehold.co/600x400/8B5CF6/FFFFFF?text=Course+Vid" alt="UI/UX Course" class="w-full h-32 object-cover">
+                                        <div class="p-4">
+                                            <span class="text-xs font-semibold text-purple-600 bg-purple-100 px-2 py-1 rounded-full">UI/UX DESIGN</span>
+                                            <h4 class="mt-2 font-semibold text-gray-800">Optimizing User Experience</h4>
+                                        </div>
+                                    </div>
+                                    <!-- Card 3 -->
+                                    <div class="js-clickable-action rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 cursor-pointer">
+                                        <img src="https://placehold.co/600x400/EC4899/FFFFFF?text=Course+Vid" alt="Branding Course" class="w-full h-32 object-cover">
+                                        <div class="p-4">
+                                            <span class="text-xs font-semibold text-pink-600 bg-pink-100 px-2 py-1 rounded-full">BRANDING</span>
+                                            <h4 class="mt-2 font-semibold text-gray-800">Reviving and Refresh Company Image</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right Sidebar -->
+                        <div class="space-y-8">
+                            <!-- Statistics (Mockup) -->
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-xl font-bold text-gray-900">Statistic</h3>
+                                    <button class="js-clickable-action text-gray-400 hover:text-gray-700"><i class="ri-more-2-fill"></i></button>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <div class="relative w-32 h-32">
+                                        <img src="https://placehold.co/128x128/E2E8F0/4A5568?text=J" alt="Jason Ranti" class="w-full h-full rounded-full border-4 border-white shadow-lg">
+                                        <span class="absolute top-0 right-0 bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded-full border-2 border-white">32%</span>
+                                    </div>
+                                    <h4 class="font-bold text-lg text-gray-900 mt-4">Good Morning Jason 🔥</h4>
+                                    <p class="text-sm text-gray-500">Continue your learning to achieve your target!</p>
+                                </div>
+                                <!-- Bar Chart Mockup -->
+                                <div class="flex justify-around items-end h-24 mt-6 space-x-2">
+                                    <div class="flex flex-col items-center flex-1">
+                                        <div class="w-full bg-indigo-100 rounded-t-lg h-12" title="7/10"></div>
+                                        <span class="text-xs text-gray-500 mt-1">1-10 Aug</span>
+                                    </div>
+                                    <div class="flex flex-col items-center flex-1">
+                                        <div class="w-full bg-indigo-100 rounded-t-lg h-16" title="9/10"></div>
+                                        <span class="text-xs text-gray-500 mt-1">11-20 Aug</span>
+                                    </div>
+                                    <div class="flex flex-col items-center flex-1">
+                                        <div class="w-full bg-indigo-600 rounded-t-lg h-24" title="10/10"></div>
+                                        <span class="text-xs text-gray-500 mt-1">21-30 Aug</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Your Mentor (Mockup) -->
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-xl font-bold text-gray-900">Your Mentor</h3>
+                                    <button class="js-clickable-action text-gray-400 hover:text-gray-700"><i class="ri-add-line"></i></button>
+                                </div>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://placehold.co/40x40/FBBF24/4A5568?text=PS" alt="Padhang Satrio" class="w-10 h-10 rounded-full">
+                                            <div>
+                                                <p class="font-semibold text-gray-900">Padhang Satrio</p>
+                                                <p class="text-xs text-gray-500">Mentor</p>
+                                            </div>
+                                        </div>
+                                        <button class="js-clickable-action text-indigo-600 font-medium text-sm hover:underline"><i class="ri-user-follow-line"></i> Follow</button>
+                                    </li>
+                                    <li class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://placehold.co/40x40/EC4899/FFFFFF?text=ZH" alt="Zakir Horizontal" class="w-10 h-10 rounded-full">
+                                            <div>
+                                                <p class="font-semibold text-gray-900">Zakir Horizontal</p>
+                                                <p class="text-xs text-gray-500">Mentor</p>
+                                            </div>
+                                        </div>
+                                        <button class="js-clickable-action text-indigo-600 font-medium text-sm hover:underline"><i class="ri-user-follow-line"></i> Follow</button>
+                                    </li>
+                                    <li class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <img src="https://placehold.co/40x40/8B5CF6/FFFFFF?text=LS" alt="Leonardo Samsui" class="w-10 h-10 rounded-full">
+                                            <div>
+                                                <p class="font-semibold text-gray-900">Leonardo Samsui</p>
+                                                <p class="text-xs text-gray-500">Mentor</p>
+                                            </div>
+                                        </div>
+                                        <button class="js-clickable-action text-indigo-600 font-medium text-sm hover:underline"><i class="ri-user-follow-line"></i> Follow</button>
+                                    </li>
+                                </ul>
+                                <button class="js-clickable-action w-full bg-indigo-50 text-indigo-600 font-semibold py-2.5 rounded-lg mt-6 hover:bg-indigo-100 transition duration-200">
+                                    See All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End Page 1: Dashboard -->
+
+                <!-- Page 2: My Subjects (Placeholder) -->
+                <div id="page-student-subjects" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">My Subjects</h2>
+                    <p class="text-gray-600 mb-6">Here is a detailed list of all your enrolled subjects.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- JS from subject selector will populate this, but we can add placeholders -->
+                        <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+                            <h3 class="text-xl font-semibold text-purple-800">Mathematics</h3>
+                            <p class="text-purple-600 mt-2">View syllabus, assignments, and grades.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+                            <h3 class="text-xl font-semibold text-purple-800">Physics</h3>
+                            <p class="text-purple-600 mt-2">View syllabus, assignments, and grades.</p>
+                        </div>
+                        <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+                            <h3 class="text-xl font-semibold text-purple-800">Chemistry</h3>
+                            <p class="text-purple-600 mt-2">View syllabus, assignments, and grades.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 3: Schedule (Placeholder) -->
+                <div id="page-student-schedule" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">My Schedule</h2>
+                    <p class="text-gray-600 mb-6">Your weekly timetable and upcoming events.</p>
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <h3 class="text-xl font-semibold text-blue-800">Full Calendar View</h3>
+                        <p class="text-blue-600 mt-2">[Calendar component would be rendered here]</p>
+                    </div>
+                </div>
+
+                <!-- Page 4: Office Hours (Placeholder) -->
+                <div id="page-student-office" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Office Hours</h2>
+                    <p class="text-gray-600 mb-6">Book appointments with your mentors and teachers.</p>
+                    <div class="bg-emerald-50 p-6 rounded-lg border border-emerald-200">
+                        <h3 class="text-xl font-semibold text-emerald-800">Booking System</h3>
+                        <p class="text-emerald-600 mt-2">[Booking form and calendar would be rendered here]</p>
+                    </div>
+                </div>
+
+                <!-- Page 5: Inbox (Placeholder) -->
+                <div id="page-student-inbox" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Inbox</h2>
+                    <p class="text-gray-600 mb-6">Secure messages from your school and peers.</p>
+                    <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+                        <h3 class="text-xl font-semibold text-yellow-800">Message List</h3>
+                        <p class="text-yellow-600 mt-2">[A list of messages would be rendered here]</p>
+                    </div>
+                </div>
+
+                <!-- Page 6: Study Group (Placeholder) -->
+                <div id="page-student-group" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Study Group</h2>
+                    <p class="text-gray-600 mb-6">Collaborate with your classmates.</p>
+                    <div class="bg-rose-50 p-6 rounded-lg border border-rose-200">
+                        <h3 class="text-xl font-semibold text-rose-800">Group Chat & Files</h3>
+                        <p class="text-rose-600 mt-2">[Chat interface and file sharing would be rendered here]</p>
+                    </div>
+                </div>
+
+                <!-- Page 7: Resources (Placeholder) -->
+                <div id="page-student-resources" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Resources</h2>
+                    <p class="text-gray-600 mb-6">Shared files, links, and materials for your courses.</p>
+                    <div class="bg-teal-50 p-6 rounded-lg border border-teal-200">
+                        <h3 class="text-xl font-semibold text-teal-800">File Directory</h3>
+                        <p class="text-teal-600 mt-2">[A list of folders and files would be rendered here]</p>
+                    </div>
+                </div>
+                
+                <!-- Page 8: Settings (Placeholder) -->
+                <div id="page-student-settings" class="student-page hidden bg-white p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Settings</h2>
+                    <p class="text-gray-600 mb-6">Manage your account and preferences.</p>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                        <h3 class="text-xl font-semibold text-gray-800">Account Preferences</h3>
+                        <p class="text-gray-600 mt-2">[Form with settings options would be rendered here]</p>
+                    </div>
+                </div>
+
+
+            </main>
+        </div>
+    </div>
+    
+    <!-- 
+    ========================================================
+    PARENT PORTAL DASHBOARD
+    This section is hidden by default.
+    ========================================================
+    -->
+    <div id="parentDashboard" class="min-h-screen bg-gray-100 hidden">
+        <div class="flex">
+            <!-- Parent Sidebar -->
+            <nav class="w-64 bg-white h-screen sticky top-0 border-r border-gray-200 flex flex-col p-4">
+                <div class="flex items-center space-x-3 px-2 py-4">
+                    <img src="https://placehold.co/40x40/F87171/FFFFFF?text=A" alt="Avatar" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-bold text-lg text-gray-900">Aderibole</p>
+                        <p class="text-xs text-gray-500">Parent ID: #P-TEST1</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="flex-grow mt-8 space-y-2 sidebar-scrollbar overflow-y-auto">
+                    <p class="text-xs text-gray-500 uppercase font-semibold tracking-wider px-3 mb-2">Main</p>
+                    <a href="#" id="nav-parent-dashboard" data-page="page-parent-dashboard" class="nav-link-parent js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-white bg-pink-500 shadow-md">
+                        <i class="ri-dashboard-fill text-lg"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" id="nav-parent-profile" data-page="page-parent-profile" class="nav-link-parent js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-user-fill text-lg"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#" id="nav-parent-attendance" data-page="page-parent-attendance" class="nav-link-parent js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-gray-600 hover:bg-gray-100">
+                        <i class="ri-calendar-check-fill text-lg"></i>
+                        <span>Attendance</span>
+                    </a>
+                </div>
+
+                <!-- Footer / Logout -->
+                <div class="pt-4 border-t border-gray-200">
+                    <a href="#" id="parentLogoutBtn" class="nav-link-parent js-clickable-action flex items-center space-x-3 px-3 py-2.5 rounded-lg font-medium text-red-500 hover:bg-red-50">
+                        <i class="ri-logout-box-r-fill text-lg"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- Main Content Area -->
+            <main class="flex-1 overflow-y-auto" style="height: 100vh;">
+                <!-- Header -->
+                <header class="sticky top-0 bg-pink-500 text-white shadow-lg z-10">
+                    <div class="flex justify-between items-center p-4">
+                        <div class="flex items-center space-x-4">
+                            <button class="js-clickable-action"><i class="ri-menu-fill text-xl"></i></button>
+                            <span class="font-semibold text-lg">Parent Portal</span>
+                        </div>
+                        <!-- Search Bar -->
+                        <div class="relative w-full max-w-lg">
+                            <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-pink-200"></i>
+                            <input type="text" placeholder="Search..." class="w-full bg-pink-400 border border-pink-300 text-white placeholder-pink-200 rounded-full py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-white">
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button class="js-clickable-action"><i class="ri-notification-3-fill text-xl"></i></button>
+                            <img src="https://placehold.co/40x40/F87171/FFFFFF?text=A" alt="Avatar" class="w-8 h-8 rounded-full border-2 border-white">
+                        </div>
+                    </div>
+                </header>
+                
+                <!-- 
+                ========================================================
+                PARENT DASHBOARD PAGE CONTENT
+                ========================================================
+                -->
+
+                <!-- Page 1: Parent Dashboard (Default) -->
+                <div id="page-parent-dashboard" class="parent-page p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-1">Dashboard</h2>
+                    <p class="text-gray-600 mb-6">Welcome to your Student's Progress Hub</p>
+
+                    <!-- Stat Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="js-clickable-action bg-white p-6 rounded-2xl shadow-lg flex items-center space-x-4 hover:shadow-xl transition duration-300 cursor-pointer">
+                            <div class="p-3 rounded-full bg-pink-100">
+                                <i class="ri-user-2-fill text-2xl text-pink-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Teacher</p>
+                                <p class="text-2xl font-bold text-gray-900">39</p>
+                            </div>
+                        </div>
+                        <div class="js-clickable-action bg-white p-6 rounded-2xl shadow-lg flex items-center space-x-4 hover:shadow-xl transition duration-300 cursor-pointer">
+                            <div class="p-3 rounded-full bg-blue-100">
+                                <i class="ri-calendar-check-fill text-2xl text-blue-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Attendance</p>
+                                <p class="text-2xl font-bold text-gray-900">6</p>
+                            </div>
+                        </div>
+                        <div class="js-clickable-action bg-white p-6 rounded-2xl shadow-lg flex items-center space-x-4 hover:shadow-xl transition duration-300 cursor-pointer">
+                            <div class="p-3 rounded-full bg-green-100">
+                                <i class="ri-book-open-fill text-2xl text-green-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Courses</p>
+                                <p class="text-2xl font-bold text-gray-900">4</p>
+                            </div>
+                        </div>
+                        <div class="js-clickable-action bg-white p-6 rounded-2xl shadow-lg flex items-center space-x-4 hover:shadow-xl transition duration-300 cursor-pointer">
+                            <div class="p-3 rounded-full bg-yellow-100">
+                                <i class="ri-question-answer-fill text-2xl text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-500">Messages</p>
+                                <p class="text-2xl font-bold text-gray-900">2</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Left Column: Course Progress -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-bold text-gray-900">CSC 101 - Intro to Programming</h3>
+                                    <button class="js-clickable-action text-gray-400 hover:text-gray-700"><i class="ri-subtract-line"></i></button>
+                                </div>
+                                <div class="flex flex-col md:flex-row gap-6 items-center">
+                                    <div class="flex-1 text-center">
+                                        <p class="text-sm text-gray-500 uppercase">Number of Times in Class</p>
+                                        <p class="text-6xl font-extrabold text-gray-900 my-2">12</p>
+                                    </div>
+                                    <div class="flex-1 text-center">
+                                        <p class="text-sm text-gray-500 uppercase">Satisfaction Rate</p>
+                                        <div class="relative w-32 h-32 mx-auto my-4">
+                                            <svg class="w-full h-full progress-circle" viewBox="0 0 100 100">
+                                                <circle class="text-gray-200" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                                                <circle class="text-green-500 progress-circle-bar" id="csc101-circle" stroke-width="10" stroke-dashoffset="25.12" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                                            </svg>
+                                            <span class="absolute text-3xl font-bold text-green-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">90%</span>
+                                        </div>
+                                        <p class="font-semibold text-green-600">Excellent <i class="ri-arrow-up-line"></i></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-bold text-gray-900">CSC 201 - Data Structures</h3>
+                                    <button class="js-clickable-action text-gray-400 hover:text-gray-700"><i class="ri-subtract-line"></i></button>
+                                </div>
+                                <div class="flex flex-col md:flex-row gap-6 items-center">
+                                    <div class="flex-1 text-center">
+                                        <p class="text-sm text-gray-500 uppercase">Number of Times in Class</p>
+                                        <p class="text-6xl font-extrabold text-gray-900 my-2">8</p>
+                                    </div>
+                                    <div class="flex-1 text-center">
+                                        <p class="text-sm text-gray-500 uppercase">Satisfaction Rate</p>
+                                        <div class="relative w-32 h-32 mx-auto my-4">
+                                            <svg class="w-full h-full progress-circle" viewBox="0 0 100 100">
+                                                <circle class="text-gray-200" stroke-width="10" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                                                <circle class="text-yellow-500 progress-circle-bar" id="csc201-circle" stroke-width="10" stroke-dashoffset="100.48" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50" />
+                                            </svg>
+                                            <span class="absolute text-3xl font-bold text-yellow-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">60%</span>
+                                        </div>
+                                        <p class="font-semibold text-yellow-600">Good <i class="ri-arrow-right-line"></i></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Student Info -->
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Student Overview</h3>
+                                <div class="flex items-center space-x-4">
+                                    <img src="https://placehold.co/64x64/E2E8F0/4A5568?text=J" alt="Jason Ranti" class="w-16 h-16 rounded-full border-4 border-white shadow">
+                                    <div>
+                                        <h4 class="font-bold text-xl text-gray-900">Jason Ranti</h4>
+                                        <p class="text-gray-500">Grade 10 - GCSE</p>
+                                        <p class="text-sm text-green-600 font-medium">Online</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-gray-200">
+                                    <p class="text-sm text-gray-500">Avg. Score</p>
+                                    <p class="text-2xl font-bold text-gray-900">82%</p>
+                                    <p class="text-sm text-gray-500 mt-2">Last Login</p>
+                                    <p class="text-md font-medium text-gray-900">Today, 2:30 PM</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4">Recent Activity</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start space-x-3">
+                                        <div class="p-2 rounded-full bg-green-100 mt-1">
+                                            <i class="ri-check-line text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">Completed "Algebra Basics" Quiz</p>
+                                            <p class="text-sm text-gray-500">2 hours ago</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start space-x-3">
+                                        <div class="p-2 rounded-full bg-blue-100 mt-1">
+                                            <i class="ri-vidicon-fill text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">Attended "English Lit" Tutorial</p>
+                                            <p class="text-sm text-gray-500">1 day ago</p>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start space-x-3">
+                                        <div class="p-2 rounded-full bg-yellow-100 mt-1">
+                                            <i class="ri-upload-2-fill text-yellow-600"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-gray-800">Submitted "History Essay" draft</p>
+                                            <p class="text-sm text-gray-500">2 days ago</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End Page 1: Parent Dashboard -->
+                
+                <!-- Page 2: Parent Profile (Placeholder) -->
+                <div id="page-parent-profile" class="parent-page hidden p-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">My Profile</h2>
+                        <p class="text-gray-600 mb-6">Manage your contact information and linked students.</p>
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="text-xl font-semibold text-gray-800">Edit Profile</h3>
+                            <p class="text-gray-600 mt-2">[Profile edit form would be rendered here]</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Page 3: Parent Attendance (Placeholder) -->
+                <div id="page-parent-attendance" class="parent-page hidden p-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Student Attendance</h2>
+                        <p class="text-gray-600 mb-6">Detailed attendance records for Jason Ranti.</p>
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                            <h3 class="text-xl font-semibold text-blue-800">Attendance Log</h3>
+                            <p class="text-blue-600 mt-2">[A detailed log or calendar of attendance would be rendered here]</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+
+    <!-- 
+    ========================================================
+    JAVASCRIPT
+    Handles all interactivity for modals and navigation.
+    ========================================================
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- CONSTANTS ---
+            // Test Credentials
+            const TEST_STUDENT = { username: 'test1', password: 'test1' };
+            const TEST_PARENT = { username: 'parent1', password: 'parent1' };
+            
+            // Available subjects for the modal
+            const AVAILABLE_SUBJECTS = [
+                "Mathematics", "Physics", "Chemistry", "Biology",
+                "English", "History", "Geography", "Computer Science",
+                "Art & Design", "Economics", "Music", "Physical Education"
+            ];
+            
+            // --- STATE ---
+            let activeLoginRole = 'student'; // 'student' or 'parent'
+            let selectedSubjects = [];
+            
+            // --- SELECTORS ---
+            // Page Sections
+            const homepage = document.getElementById('homepage');
+            const studentDashboard = document.getElementById('studentDashboard');
+            const parentDashboard = document.getElementById('parentDashboard');
+            
+            // Homepage Buttons
+            const startJourneyBtn = document.getElementById('startJourneyBtn');
+            const explorePlansBtn = document.getElementById('explorePlansBtn');
+            const reserveSeatBtn = document.getElementById('reserveSeatBtn');
+
+            // Login Modal
+            const loginModal = document.getElementById('loginModal');
+            const loginModalCard = document.getElementById('loginModalCard');
+            const closeLoginBtn = document.getElementById('closeLoginBtn');
+            const studentTab = document.getElementById('studentTab');
+            const parentTab = document.getElementById('parentTab');
+            const usernameInput = document.getElementById('usernameInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const togglePassword = document.getElementById('togglePassword');
+            const signInBtn = document.getElementById('signInBtn');
+            const loginFeedback = document.getElementById('loginFeedback');
+            
+            // Subject Modal
+            const subjectModal = document.getElementById('subjectModal');
+            const subjectModalCard = document.getElementById('subjectModalCard');
+            const subjectGrid = document.getElementById('subjectGrid');
+            const subjectCount = document.getElementById('subjectCount');
+            const saveSubjectsBtn = document.getElementById('saveSubjectsBtn');
+
+            // Student Dashboard
+            const studentLogoutBtn = document.getElementById('studentLogoutBtn');
+            const studentSubjectsContainer = document.getElementById('studentSubjectsContainer');
+            const studentSubjectsGrid = document.getElementById('studentSubjectsGrid');
+            const noSubjectsMessage = document.getElementById('noSubjectsMessage');
+            const editSubjectsBtn = document.getElementById('editSubjectsBtn');
+            const studentPageContainers = document.querySelectorAll('.student-page');
+            const studentNavLinks = document.querySelectorAll('#studentDashboard .nav-link');
+
+            // Parent Dashboard
+            const parentLogoutBtn = document.getElementById('parentLogoutBtn');
+            const csc101Circle = document.getElementById('csc101-circle');
+            const csc201Circle = document.getElementById('csc201-circle');
+            const parentPageContainers = document.querySelectorAll('.parent-page');
+            const parentNavLinks = document.querySelectorAll('#parentDashboard .nav-link-parent');
+            
+            // --- MODAL/PAGE TRANSITION FUNCTIONS ---
+
+            const showModal = (modal, card) => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    card.classList.remove('scale-95', 'opacity-0');
+                }, 10); // Start transition
+            };
+            
+            const hideModal = (modal, card) => {
+                card.classList.add('scale-95', 'opacity-0');
+                modal.classList.add('opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300); // Wait for transition to end
+            };
+
+            const showPage = (page) => {
+                // Hide all main pages
+                homepage.classList.add('hidden');
+                studentDashboard.classList.add('hidden');
+                parentDashboard.classList.add('hidden');
+                // Show the target page
+                page.classList.remove('hidden');
+            };
+            
+            // --- LOGIN MODAL LOGIC ---
+            
+            // Show Login Modal
+            if (startJourneyBtn) {
+                startJourneyBtn.addEventListener('click', () => {
+                    showModal(loginModal, loginModalCard);
+                });
+            }
+            
+            // Close Login Modal
+            if (closeLoginBtn) {
+                closeLoginBtn.addEventListener('click', () => {
+                    hideModal(loginModal, loginModalCard);
+                });
+            }
+            
+            // Toggle Password Visibility
+            if (togglePassword) {
+                togglePassword.addEventListener('click', () => {
+                    const isPassword = passwordInput.type === 'password';
+                    passwordInput.type = isPassword ? 'text' : 'password';
+                    togglePassword.textContent = isPassword ? 'Hide' : 'Show';
+                });
+            }
+            
+            // Switch Login Tabs
+            const setActiveTab = (role) => {
+                activeLoginRole = role;
+                if (role === 'student') {
+                    studentTab.classList.add('bg-indigo-600', 'text-white', 'shadow');
+                    studentTab.classList.remove('text-gray-600', 'hover:bg-gray-200');
+                    parentTab.classList.add('text-gray-600', 'hover:bg-gray-200');
+                    parentTab.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                    signInBtn.textContent = 'Sign In as Student';
+                } else {
+                    parentTab.classList.add('bg-indigo-600', 'text-white', 'shadow');
+                    parentTab.classList.remove('text-gray-600', 'hover:bg-gray-200');
+                    studentTab.classList.add('text-gray-600', 'hover:bg-gray-200');
+                    studentTab.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                    signInBtn.textContent = 'Sign In as Parent';
+                }
+                // Clear inputs and feedback on tab switch
+                usernameInput.value = '';
+                passwordInput.value = '';
+                loginFeedback.classList.add('hidden');
+            };
+            
+            if (studentTab) studentTab.addEventListener('click', () => setActiveTab('student'));
+            if (parentTab) parentTab.addEventListener('click', () => setActiveTab('parent'));
+
+            // --- SUBJECT MODAL LOGIC ---
+
+            // Populate Subject Grid
+            const populateSubjectGrid = () => {
+                subjectGrid.innerHTML = '';
+                AVAILABLE_SUBJECTS.forEach(subject => {
+                    const isSelected = selectedSubjects.includes(subject);
+                    const button = document.createElement('button');
+                    button.dataset.subject = subject;
+                    button.className = `subject-toggle p-4 rounded-lg text-left font-semibold border-2 transition duration-200 ${
+                        isSelected 
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md' 
+                        : 'bg-gray-100 text-gray-700 border-gray-200 hover:border-indigo-400'
+                    }`;
+                    button.textContent = subject;
+                    button.addEventListener('click', () => toggleSubjectSelection(subject, button));
+                    subjectGrid.appendChild(button);
+                });
+                updateSubjectUI();
+            };
+
+            // Toggle a subject
+            const toggleSubjectSelection = (subject, button) => {
+                if (selectedSubjects.includes(subject)) {
+                    selectedSubjects = selectedSubjects.filter(s => s !== subject);
+                    button.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-md');
+                    button.classList.add('bg-gray-100', 'text-gray-700', 'border-gray-200', 'hover:border-indigo-400');
+                } else {
+                    selectedSubjects.push(subject);
+                    button.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600', 'shadow-md');
+                    button.classList.remove('bg-gray-100', 'text-gray-700', 'border-gray-200', 'hover:border-indigo-400');
+                }
+                updateSubjectUI();
+            };
+            
+            // Update subject count and button state
+            const updateSubjectUI = () => {
+                const count = selectedSubjects.length;
+                subjectCount.textContent = count;
+                if (count > 0) {
+                    saveSubjectsBtn.disabled = false;
+                } else {
+                    saveSubjectsBtn.disabled = true;
+                }
+            };
+            
+            // Show Subject Modal
+            const openSubjectModal = () => {
+                populateSubjectGrid();
+                showModal(subjectModal, subjectModalCard);
+            };
+
+            // Save Subjects and go to Student Dashboard
+            if (saveSubjectsBtn) {
+                saveSubjectsBtn.addEventListener('click', () => {
+                    console.log('Subjects saved:', selectedSubjects);
+                    hideModal(subjectModal, subjectModalCard);
+                    showPage(studentDashboard);
+                    // Set default page to dashboard
+                    showStudentPage('page-student-dashboard');
+                    // Populate the dashboard with selected subjects
+                    populateStudentSubjectCards();
+                });
+            }
+
+            // Edit Subjects (from Dashboard)
+            if (editSubjectsBtn) {
+                editSubjectsBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openSubjectModal();
+                });
+            }
+
+            // --- STUDENT DASHBOARD LOGIC ---
+
+            const populateStudentSubjectCards = () => {
+                studentSubjectsGrid.innerHTML = '';
+                if (selectedSubjects.length === 0) {
+                    noSubjectsMessage.classList.remove('hidden');
+                } else {
+                    noSubjectsMessage.classList.add('hidden');
+                    selectedSubjects.forEach(subject => {
+                        const card = document.createElement('div');
+                        card.className = "js-clickable-action bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-xl shadow-md border border-indigo-100 hover:shadow-lg hover:border-indigo-300 transition duration-300 cursor-pointer";
+                        card.innerHTML = `
+                            <div class="flex items-center space-x-3">
+                                <span class="p-2 bg-white rounded-full shadow-sm"><i class="ri-book-fill text-indigo-500"></i></span>
+                                <h4 class="font-bold text-gray-800">${subject}</h4>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mt-4">
+                                <div class="bg-indigo-500 h-1.5 rounded-full" style="width: ${Math.random() * 80 + 20}%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Mock progress: ${Math.floor(Math.random() * 60 + 20)}%</p>
+                        `;
+                        studentSubjectsGrid.appendChild(card);
+                    });
+                }
+            };
+
+            // --- LOGIN SUBMISSION LOGIC ---
+            
+            if (signInBtn) {
+                signInBtn.addEventListener('click', () => {
+                    const username = usernameInput.value;
+                    const password = passwordInput.value;
+                    let isAuthenticated = false;
+                    let feedbackMessage = '';
+                    let feedbackClass = '';
+
+                    if (activeLoginRole === 'student') {
+                        if (username === TEST_STUDENT.username && password === TEST_STUDENT.password) {
+                            isAuthenticated = true;
+                            feedbackMessage = '✅ Success! Logging in as Student...';
+                            feedbackClass = 'bg-emerald-100 text-emerald-700';
+                        } else {
+                            feedbackMessage = '❌ Invalid credentials for Student. Try `test1` / `test1`.';
+                            feedbackClass = 'bg-red-100 text-red-700';
+                        }
+                    } else { // Parent
+                        if (username === TEST_PARENT.username && password === TEST_PARENT.password) {
+                            isAuthenticated = true;
+                            feedbackMessage = '✅ Success! Logging in as Parent...';
+                            feedbackClass = 'bg-emerald-100 text-emerald-700';
+                        } else {
+                            feedbackMessage = '❌ Invalid credentials for Parent. Try `parent1` / `parent1`.';
+                            feedbackClass = 'bg-red-100 text-red-700';
+                        }
+                    }
+                    
+                    // Show feedback
+                    loginFeedback.innerHTML = feedbackMessage;
+                    loginFeedback.className = `p-3 rounded-lg text-sm font-medium mb-4 ${feedbackClass}`; // Reset classes
+                    
+                    if (isAuthenticated) {
+                        setTimeout(() => {
+                            hideModal(loginModal, loginModalCard);
+                            
+                            // Reset form
+                            usernameInput.value = '';
+                            passwordInput.value = '';
+                            loginFeedback.classList.add('hidden');
+                            
+                            // Go to correct dashboard
+                            if (activeLoginRole === 'student') {
+                                // If student has no subjects, show subject modal first
+                                if (selectedSubjects.length === 0) {
+                                    openSubjectModal();
+                                } else {
+                                    // Otherwise, go straight to dashboard
+                                    showPage(studentDashboard);
+                                    showStudentPage('page-student-dashboard');
+                                }
+                            } else {
+                                showPage(parentDashboard);
+                                showParentPage('page-parent-dashboard');
+                                // Animate parent progress bars
+                                setTimeout(() => {
+                                    if(csc101Circle) csc101Circle.style.strokeDashoffset = "25.12"; // 90%
+                                    if(csc201Circle) csc201Circle.style.strokeDashoffset = "100.48"; // 60%
+                                }, 500);
+                            }
+                        }, 1000);
+                    }
+                });
+            }
+            
+            // --- LOGOUT LOGIC ---
+            const handleLogout = () => {
+                showPage(homepage);
+                // Reset student state
+                selectedSubjects = [];
+                populateStudentSubjectCards();
+                // Reset parent state
+                if(csc101Circle) csc101Circle.style.strokeDashoffset = "251.2";
+                if(csc201Circle) csc201Circle.style.strokeDashoffset = "251.2";
+            };
+            
+            if (studentLogoutBtn) studentLogoutBtn.addEventListener('click', handleLogout);
+            if (parentLogoutBtn) parentLogoutBtn.addEventListener('click', handleLogout);
+
+            // --- GENERIC CLICK HANDLERS ---
+            
+            // Handle active state for nav links
+            const handleNavClick = (navLinks, clickedLink, activeClass) => {
+                navLinks.forEach(link => {
+                    link.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'bg-pink-500');
+                    link.classList.add('text-gray-600', 'hover:bg-gray-100');
+                });
+                
+                clickedLink.classList.add(activeClass, 'text-white', 'shadow-md');
+                clickedLink.classList.remove('text-gray-600', 'hover:bg-gray-100');
+            };
+
+            // Show the correct page content
+            const showStudentPage = (pageId) => {
+                studentPageContainers.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                } else {
+                    console.warn('Could not find page with ID:', pageId);
+                    document.getElementById('page-student-dashboard').classList.remove('hidden'); // Fallback to dashboard
+                }
+            };
+            
+            const showParentPage = (pageId) => {
+                parentPageContainers.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                } else {
+                    document.getElementById('page-parent-dashboard').classList.remove('hidden'); // Fallback to dashboard
+                }
+            };
+
+
+            // Student Navigation
+            studentNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if(link.id !== 'studentLogoutBtn') {
+                        handleNavClick(studentNavLinks, link, 'bg-indigo-600');
+                        const pageId = link.dataset.page;
+                        showStudentPage(pageId);
+                    }
+                });
+            });
+
+            // Parent Navigation
+            parentNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if(link.id !== 'parentLogoutBtn') {
+                        handleNavClick(parentNavLinks, link, 'bg-pink-500');
+                        const pageId = link.dataset.page;
+                        showParentPage(pageId);
+                    }
+                });
+            });
+
+            // Add click logging and animation to all interactive elements
+            document.querySelectorAll('.js-clickable-action').forEach(element => {
+                element.addEventListener('click', (e) => {
+                    if (element.tagName === 'A' && element.id !== 'editSubjectsBtn') {
+                        e.preventDefault();
+                    }
+                    
+                    let action = element.dataset.page || element.id || element.textContent.trim().substring(0, 50) || 'Unnamed element';
+                    
+                    // Add visual pulse effect
+                    if (!element.classList.contains('nav-link') && !element.classList.contains('nav-link-parent')) {
+                        element.classList.remove('pulse-on-click'); // remove to re-trigger
+                        void element.offsetWidth; // trigger reflow
+                        element.classList.add('pulse-on-click');
+                        
+                        // Clear animation after it finishes
+                        element.addEventListener('animationend', () => {
+                            element.classList.remove('pulse-on-click');
+        
+                        }, { once: true });
+                    }
+
+                    console.log(`Action: Clicked on [${action}]`);
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
